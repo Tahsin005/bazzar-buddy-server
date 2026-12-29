@@ -1,5 +1,6 @@
 from django.contrib.auth.models import User
 from django.shortcuts import render, redirect, HttpResponse
+from django.urls import reverse
 from rest_framework import viewsets
 from . models import UserAccount
 from . serializers import UserAccountSerializer, UserRegistrationSerializer, UserLoginSerializer, UserProfileUpdateSerializer, PasswordChageSerializer,AllUserSerializer
@@ -30,15 +31,13 @@ class UserRegistrationSerializerViewSet(APIView):
 
         if serializer.is_valid():
             user = serializer.save()
-            print(user)
 
             token = default_token_generator.make_token(user)
-            print('Token', token)
             uid = urlsafe_base64_encode(force_bytes(user.pk))
-            print('Uid', uid)
 
-            confirm_link = f"https://lifted-listed-backend.onrender.com/user/active/{uid}/{token}"
-            # confirm_link = f"http://127.0.0.1:8000/user/active/{uid}/{token}"
+            confirm_link = request.build_absolute_uri(
+                reverse('active', kwargs={'uid64': uid, 'token': token})
+            )
 
             email_subject = "Confirm Your Email"
             email_body = render_to_string('confirm_email.html', {'confirm_link': confirm_link})
@@ -50,17 +49,7 @@ class UserRegistrationSerializerViewSet(APIView):
 
             return Response('Check your email for confirmation')
         else:
-            print('Bodda cot khaise....')
-            print('from serializer')
-            print(serializer.errors)
-            print('from serializer')
             return Response(serializer.errors)
-
-from django.shortcuts import render
-from django.utils.http import urlsafe_base64_decode
-from django.contrib.auth.tokens import default_token_generator
-from django.contrib.auth.models import User
-from django.http import HttpResponse
 
 def activate(request, uid64, token):
     try:
@@ -118,7 +107,6 @@ class UserLoginApiView(APIView):
 
             if user:
                 token, _ = Token.objects.get_or_create(user=user)
-                print(token, _)
                 login(request, user)
                 return Response({'token': token.key, 'user_id' : user.id})
             else:

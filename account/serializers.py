@@ -22,23 +22,17 @@ class UserRegistrationSerializer(serializers.ModelSerializer):
         password = self.validated_data['password']
         password2 = self.validated_data['confirm_password']
 
-        print('--------------------1')
         if password != password2:
             raise serializers.ValidationError({'error' : "Password doesn't match"})
-
-        print('--------------------2')
 
         if User.objects.filter(email=email).exists():
             raise serializers.ValidationError({'error' : "Email already exists"})
         user = User(username=username, email=email, first_name=first_name, last_name=last_name)
-        print(user)
 
         user.set_password(password)
         user.is_active = False
         user.save()
-        demoUser = UserAccount.objects.create(user=user, balance=0, account_no=int(user.id) + 1000)
-        print(demoUser)
-        print('--------------------3')
+        UserAccount.objects.create(user=user, balance=0, account_no=int(user.id) + 1000)
         return user
 
 class UserLoginSerializer(serializers.Serializer):

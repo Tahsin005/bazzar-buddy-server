@@ -1,46 +1,80 @@
+# Bazzar Buddy Backend API
 
-# Listed & Lifted Backend API
+Welcome to the backend repository of **Bazzar Buddy**, an online marketplace built with Django REST Framework. This repository provides the RESTful API that powers the Bazzar Buddy platform.
 
-
-Welcome to the backend repository of Listed & Lifted, your premier online marketplace built with Django Rest Framework. This repository contains the codebase for the RESTful API that powers the backend functionality of the Shortlisted platform.
 ## Features
 
-- **User Authentication:** Secure user authentication using Django's token-based authentication for accessing API endpoints.
-- **Product Listings:** CRUD (Create, Read, Update, Delete) operations for managing product listings. Users can create, read, and update their product listings, but they cannot delete the products they have listed.
-- **User Management:** Endpoint for managing user profiles, including registration, login, and updating user information.
-- **Order Management:** Endpoint for creating and managing purchasing products.
-- **Reviews:** API endpoint for users to leave reviews for products.
-- **Filtering:** Implement filtering functionality for product listings.
+- **User Authentication:** Token-based authentication for accessing protected API endpoints.
+- **Product Listings:** Create, read, and update product listings (sellers cannot delete listed products).
+- **User Management:** Endpoints for registration, login, password changes, and updating user profiles.
+- **Order Management:** Endpoints for purchasing products and tracking transactions/deposits.
+- **Reviews:** API endpoint for users to leave reviews on products.
+- **Filtering:** Filtering functionality for product listings by category and price.
+
+## Tech Stack
+
+- **Backend:** Django, Django REST Framework
+- **Database:** SQLite (default for local & Docker), PostgreSQL supported via `DATABASE_URL`
+- **Containerization:** Docker & Docker Compose
 
 ## Getting Started
 
-1. Clone Repository: Clone this repository to your local machine using git clone https://github.com/Tahsin005/Lifted-Listed-Backend
+### Option 1: Local Setup (with `Makefile` & `venv`)
 
-2. Install Dependencies: Navigate to the project directory and install the required dependencies using pip install -r requirements.txt.
+1. **Clone the repository:**
+   ```bash
+   git clone https://github.com/Tahsin005/bazzar-buddy-server.git
+   cd bazzar-buddy-server
+   ```
 
-3. Database Setup: Configure your database settings in the settings.py file. By default, the project is configured to use PostgreSQL, but you can change it to use SQLite or MySQL as per your preference.
+2. **Set up virtual environment, install dependencies, and migrate SQLite:**
+   ```bash
+   make setup
+   ```
 
-4. Migrations: Run database migrations to create the necessary database schema using python manage.py migrate.
+3. **Create a superuser (optional):**
+   ```bash
+   make superuser
+   ```
 
-5. Create Superuser: Create a superuser account to access the Django admin panel and manage users and product listings using python manage.py createsuperuser.
+4. **Run the development server:**
+   ```bash
+   make run
+   ```
 
-6. Run Server: Start the Django development server using python manage.py runserver.
+5. **Inspect the SQLite database (optional):**
+   ```bash
+   make sqlite
+   ```
 
-7. Explore API Endpoints: Explore the available API endpoints by navigating to http://127.0.0.1:8000/ in your web browser or API client.
-## Technology used
+### Option 2: Docker (with SQLite)
 
+1. **Build and start the container:**
+   ```bash
+   make docker-up
+   ```
+   Migrations run automatically on startup and persist to `db.sqlite3`.
 
+2. **Useful Docker commands:**
+   ```bash
+   make docker-logs      # Tail container logs
+   make docker-migrate   # Run migrations inside the container
+   make docker-shell     # Open Django shell inside the container
+   make docker-sqlite    # Open SQLite shell inside the container
+   make docker-down      # Stop and remove containers
+   ```
 
-**Backend:** Django REST API, PostgreSQL
+### Environment Variables (Optional)
 
+Create `shortlisted/.env` if you want to override defaults:
 
-## Documentation
+```env
+DATABASE_URL=sqlite:///db.sqlite3
+EMAIL=your-email@gmail.com
+EMAIL_PASSWORD=your-app-password
+```
 
-[Documentation](https://docs.google.com/document/d/1T4xksYexwfVn3DL_4BhjQ74RO2jSyqf8FNJl_0ZwBBM/edit?usp=sharing)
+## API
 
-
-## Live Link
-
-[Live Link](https://lifted-and-listed.netlify.app/)
-
-
+Once running, the API is available at `http://127.0.0.1:8000/`.
+Run `make help` to see all available Makefile targets.

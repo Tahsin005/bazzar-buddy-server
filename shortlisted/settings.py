@@ -17,7 +17,6 @@ DEBUG = True
 CORS_ORIGIN_ALLOW_ALL = True
 ALLOWED_HOSTS = ["*"]
 CSRF_TRUSTED_ORIGINS = [
-    'https://lifted-listed-backend.onrender.com',
     'https://*.127.0.0.1',
     'http://127.0.0.1:5500',
 ]
@@ -87,16 +86,9 @@ WSGI_APPLICATION = 'shortlisted.wsgi.application'
 # Database
 DATABASES = {
     'default': dj_database_url.config(
-        # Replace this value with your local database's connection string.
-        default='postgresql://bazzarbuddy01_user:0lcyGrDwCzYgND2i5zp23ljJ8IqXh5Qf@dpg-d03r783e5dus73ajrmj0-a.oregon-postgres.render.com/bazzarbuddy01',
+        default=f"sqlite:///{BASE_DIR / 'db.sqlite3'}",
     )
 }
-# DATABASES = {
-#     'default': {
-#         'ENGINE': 'django.db.backends.sqlite3',
-#         'NAME': BASE_DIR / 'db.sqlite3',
-#     }
-# }
 
 
 
@@ -142,5 +134,5 @@ EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
 EMAIL_HOST = 'smtp.gmail.com'
 EMAIL_USE_TLS = True
 EMAIL_PORT = 587
-EMAIL_HOST_USER = env("EMAIL")
-EMAIL_HOST_PASSWORD = env("EMAIL_PASSWORD")
+EMAIL_HOST_USER = env("EMAIL", default="")
+EMAIL_HOST_PASSWORD = env("EMAIL_PASSWORD", default="")

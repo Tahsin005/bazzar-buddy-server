@@ -1,0 +1,14 @@
+services:
+  server:
+    build: .
+    container_name: bazzar-buddy-server
+    ports:
+      - "8000:8000"
+    volumes:
+      - .:/app
+    environment:
+      - DATABASE_URL=sqlite:////app/db.sqlite3
+    env_file:
+      - path: ./shortlisted/.env
+        required: false
+    restart: unless-stopped
