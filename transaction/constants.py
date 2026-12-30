@@ -1,5 +1,9 @@
+DEPOSIT = 'Deposit'
+PAY = 'Pay'
+RECEIVE = 'Receive'
+
 TRANSACTION_TYPE = [
-    ("Deposit", "Deposit"),
-    ("Pay", "Pay"),
-    ("Receive", "Receive"),
+    (DEPOSIT, 'Deposit'),
+    (PAY, 'Pay'),
+    (RECEIVE, 'Receive'),
 ]

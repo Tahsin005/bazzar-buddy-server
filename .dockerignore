@@ -5,3 +5,8 @@ __pycache__
 *.py[cod]
 .env
 shortlisted/.env
+db.sqlite3
+*.sqlite3
+*.sqlite3-journal
+staticfiles
+.github

@@ -5,7 +5,7 @@ Welcome to the backend repository of **Bazzar Buddy**, an online marketplace bui
 ## Features
 
 - **User Authentication:** Token-based authentication for accessing protected API endpoints.
-- **Product Listings:** Create, read, and update product listings (sellers cannot delete listed products).
+- **Product Listings:** Create, read, update, and delete your own product listings; browse publicly with category, price, availability, and search filters.
 - **User Management:** Endpoints for registration, login, password changes, and updating user profiles.
 - **Order Management:** Endpoints for purchasing products and tracking transactions/deposits.
 - **Reviews:** API endpoint for users to leave reviews on products.
@@ -69,18 +69,38 @@ Welcome to the backend repository of **Bazzar Buddy**, an online marketplace bui
 Create `shortlisted/.env` if you want to override defaults:
 
 ```env
-SECRET_KEY=your-secret-key
+SECRET_KEY=change-me-to-a-long-random-string
 DEBUG=True
-ALLOWED_HOSTS=*
-CSRF_TRUSTED_ORIGINS=https://*.127.0.0.1,http://127.0.0.1:5500
+ALLOWED_HOSTS=localhost,127.0.0.1
+FRONTEND_URL=http://localhost:5173
+BACKEND_URL=http://127.0.0.1:8000
+CORS_ALLOWED_ORIGINS=http://localhost:5173,http://127.0.0.1:5173
+CSRF_TRUSTED_ORIGINS=http://localhost:5173,http://127.0.0.1:5173
 DATABASE_URL=sqlite:///db.sqlite3
 EMAIL=your-email@gmail.com
 EMAIL_PASSWORD=your-app-password
+TOKEN_TTL_DAYS=14
 ```
 
 See `shortlisted/.env.example` for the full template. `shortlisted/.env` is git-ignored.
 
 ## API
 
-Once running, the API is available at `http://127.0.0.1:8000/`.
+Once running, the API is available at `http://127.0.0.1:8000/`:
+
+- Canonical: `http://127.0.0.1:8000/api/v1/` (`user/`, `product/`, `transaction/`)
+- Alias kept for older clients: `http://127.0.0.1:8000/api/`
+
+Authenticated endpoints expect `Authorization: Token <key>`. Tokens rotate on login/password change and expire after `TOKEN_TTL_DAYS` (default 14).
+
+## Tests & CI
+
+```bash
+venv/bin/python manage.py check
+venv/bin/python manage.py makemigrations --check --dry-run
+venv/bin/python manage.py test
+```
+
+CI runs these on every push and pull request (`.github/workflows/ci.yml`).
+
 Run `make help` to see all available Makefile targets.
