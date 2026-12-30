@@ -2,24 +2,32 @@ from pathlib import Path
 import os
 import dj_database_url
 import environ
-env = environ.Env()
-environ.Env.read_env()
+
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-
+env = environ.Env(
+    DEBUG=(bool, True),
+)
+environ.Env.read_env(Path(__file__).resolve().parent / '.env')
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-gu*2a3by4s2n)=m%tjt9+^)#rmjen6^)o)8xm3$9dkxf#&)b=c'
+SECRET_KEY = env(
+    'SECRET_KEY',
+    default='django-insecure-gu*2a3by4s2n)=m%tjt9+^)#rmjen6^)o)8xm3$9dkxf#&)b=c',
+)
 
-DEBUG = True
+DEBUG = env.bool('DEBUG', default=True)
 
 CORS_ORIGIN_ALLOW_ALL = True
-ALLOWED_HOSTS = ["*"]
-CSRF_TRUSTED_ORIGINS = [
-    'https://*.127.0.0.1',
-    'http://127.0.0.1:5500',
-]
+ALLOWED_HOSTS = env.list('ALLOWED_HOSTS', default=['*'])
+CSRF_TRUSTED_ORIGINS = env.list(
+    'CSRF_TRUSTED_ORIGINS',
+    default=[
+        'https://*.127.0.0.1',
+        'http://127.0.0.1:5500',
+    ],
+)
 CORS_ALLOW_HEADERS = [
     "content-type",
     "x-requested-with",

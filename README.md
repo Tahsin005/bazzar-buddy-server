@@ -69,10 +69,16 @@ Welcome to the backend repository of **Bazzar Buddy**, an online marketplace bui
 Create `shortlisted/.env` if you want to override defaults:
 
 ```env
+SECRET_KEY=your-secret-key
+DEBUG=True
+ALLOWED_HOSTS=*
+CSRF_TRUSTED_ORIGINS=https://*.127.0.0.1,http://127.0.0.1:5500
 DATABASE_URL=sqlite:///db.sqlite3
 EMAIL=your-email@gmail.com
 EMAIL_PASSWORD=your-app-password
 ```
+
+See `shortlisted/.env.example` for the full template. `shortlisted/.env` is git-ignored.
 
 ## API
 
